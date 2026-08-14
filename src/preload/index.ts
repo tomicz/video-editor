@@ -13,6 +13,9 @@ const api: RendererApi = {
     ipcRenderer.invoke(IPC.listDirectory, dirPath),
   probe: (filePath: string) => ipcRenderer.invoke(IPC.probe, filePath),
   thumbnail: (filePath: string) => ipcRenderer.invoke(IPC.thumbnail, filePath),
+  saveProject: (project, defaultName) =>
+    ipcRenderer.invoke(IPC.saveProject, project, defaultName),
+  openProject: () => ipcRenderer.invoke(IPC.openProject),
   pickOutputFile: (defaultName: string) =>
     ipcRenderer.invoke(IPC.pickOutputFile, defaultName),
   startExport: (clips: Clip[], settings: ExportSettings) =>

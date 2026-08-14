@@ -4,6 +4,7 @@ import type {
   ExportSettings,
   MediaInfo,
   Clip,
+  Project,
 } from './types'
 
 /**
@@ -16,6 +17,8 @@ export const IPC = {
   listDirectory: 'fs:listDirectory',
   probe: 'media:probe',
   thumbnail: 'media:thumbnail',
+  saveProject: 'project:save',
+  openProject: 'project:open',
   pickOutputFile: 'export:pickOutput',
   startExport: 'export:start',
   cancelExport: 'export:cancel',
@@ -31,6 +34,9 @@ export type RendererApi = {
   probe(filePath: string): Promise<MediaInfo>
   /** Returns a `media://` URL for a cached poster frame, or null on failure. */
   thumbnail(filePath: string): Promise<string | null>
+  /** Returns the path written, or null if the user cancelled. */
+  saveProject(project: Project, defaultName: string): Promise<string | null>
+  openProject(): Promise<Project | null>
   pickOutputFile(defaultName: string): Promise<string | null>
   startExport(clips: Clip[], settings: ExportSettings): Promise<void>
   cancelExport(): Promise<void>

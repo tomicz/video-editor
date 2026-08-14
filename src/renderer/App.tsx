@@ -4,6 +4,7 @@ import { FileBrowser } from './components/FileBrowser'
 import { Player } from './components/Player'
 import { Timeline } from './components/Timeline/Timeline'
 import { useShortcuts } from './hooks/useShortcuts'
+import { openProjectFile, saveProjectAs } from './lib/projectIO'
 import { useBrowserStore } from './state/browserStore'
 import { useProjectStore } from './state/projectStore'
 
@@ -23,6 +24,23 @@ export function App() {
     <div className="app">
       <header className="titlebar">
         <span className="title">Video Editor</span>
+        <button
+          className="mini"
+          onClick={() => void openProjectFile()}
+          title="Open project (⌘O)"
+          data-testid="open-project"
+        >
+          Open
+        </button>
+        <button
+          className="mini"
+          onClick={() => void saveProjectAs()}
+          disabled={clipCount === 0}
+          title="Save project (⌘S)"
+          data-testid="save-project"
+        >
+          Save
+        </button>
         <span className="spacer" />
         <button
           className="primary"

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { openProjectFile, saveProjectAs } from '@/lib/projectIO'
 import { clipAt, totalDuration } from '@/lib/sequence'
 import { useProjectStore } from '@/state/projectStore'
 import { usePlaybackStore } from '@/state/playbackStore'
@@ -34,14 +35,25 @@ export function useShortcuts() {
       const duration = totalDuration(project.clips)
       const mod = e.metaKey || e.ctrlKey
 
-      // Undo/redo first: Cmd+Shift+Z must not fall through to plain Z.
-      if (mod && e.key.toLowerCase() === 'z') {
-        e.preventDefault()
-        if (e.shiftKey) project.redo()
-        else project.undo()
+      if (mod) {
+        switch (e.key.toLowerCase()) {
+          // Shift+Z must not fall through to the plain-Z branch.
+          case 'z':
+            e.preventDefault()
+            if (e.shiftKey) project.redo()
+            else project.undo()
+            break
+          case 's':
+            e.preventDefault()
+            void saveProjectAs()
+            break
+          case 'o':
+            e.preventDefault()
+            void openProjectFile()
+            break
+        }
         return
       }
-      if (mod) return
 
       const step = e.shiftKey ? 1 : frameAt(playback.playhead)
 
