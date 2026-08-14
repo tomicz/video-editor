@@ -5,3 +5,4 @@ fixtures/
 *.log
 .DS_Store
 e2e/shots/
+e2e/out/

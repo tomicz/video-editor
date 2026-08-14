@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ipcMain } from 'electron'
 import { IPC } from '@shared/ipc-contract'
+import type { Clip, ExportSettings } from '@shared/types'
+import { cancelExport, startExport } from './export'
 import { listDirectory, pickFolder, pickOutputFile } from './fs-service'
 import { grantRoot } from './media-protocol'
 import { probe } from './probe'
@@ -45,4 +47,12 @@ export function registerIpc(): void {
   ipcMain.handle(IPC.pickOutputFile, (_e, defaultName: string) =>
     pickOutputFile(defaultName),
   )
+
+  ipcMain.handle(
+    IPC.startExport,
+    (e, clips: Clip[], settings: ExportSettings) =>
+      startExport(e.sender, clips, settings),
+  )
+
+  ipcMain.handle(IPC.cancelExport, () => cancelExport())
 }
