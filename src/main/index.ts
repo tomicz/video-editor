@@ -1,7 +1,12 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, shell } from 'electron'
+import { registerIpc } from './ipc'
+import { registerMediaProtocol, registerMediaScheme } from './media-protocol'
 
 const isDev = !app.isPackaged
+
+// Scheme privileges must be declared before the app is ready.
+registerMediaScheme()
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -38,6 +43,8 @@ function createWindow(): void {
 }
 
 void app.whenReady().then(() => {
+  registerMediaProtocol()
+  registerIpc()
   createWindow()
 
   app.on('activate', () => {

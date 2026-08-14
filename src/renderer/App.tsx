@@ -1,4 +1,16 @@
+import { useEffect } from 'react'
+import { FileBrowser } from './components/FileBrowser'
+import { useBrowserStore } from './state/browserStore'
+
 export function App() {
+  const navigate = useBrowserStore((s) => s.navigate)
+
+  useEffect(() => {
+    void window.api.initialDirectory().then((dir) => {
+      if (dir) void navigate(dir)
+    })
+  }, [navigate])
+
   return (
     <div className="app">
       <header className="titlebar">
@@ -8,10 +20,7 @@ export function App() {
       </header>
 
       <div className="upper">
-        <section className="pane browser">
-          <div className="pane-header">Files</div>
-          <div className="placeholder">No folder open</div>
-        </section>
+        <FileBrowser />
 
         <section className="pane stage">
           <div className="pane-header">Preview</div>

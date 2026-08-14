@@ -7,6 +7,7 @@ import type { Clip, ExportProgress, ExportSettings } from '@shared/types'
  * forwarder — no logic here, so there is nothing to audit but the surface.
  */
 const api: RendererApi = {
+  initialDirectory: () => ipcRenderer.invoke(IPC.initialDirectory),
   pickFolder: () => ipcRenderer.invoke(IPC.pickFolder),
   listDirectory: (dirPath: string) =>
     ipcRenderer.invoke(IPC.listDirectory, dirPath),
