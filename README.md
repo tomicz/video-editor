@@ -14,9 +14,13 @@ Electron + React + TypeScript, with the system `ffmpeg` doing the actual work.
 
 ```bash
 npm install
-npm run dev            # dev with hot reload
-npm run dev -- --dir=~/Movies   # …with a folder already open
+npm run dev                       # dev with hot reload
+VE_DIR=~/Movies npm run dev       # …with a folder already open
 ```
+
+`electron-vite` claims `--dir` for itself, so the flag form needs two
+separators to reach the app: `npm run dev -- -- --dir=~/Movies`. The env var
+is easier to remember.
 
 If Electron's binary did not download during install (`Error: Electron uninstall`),
 run `node node_modules/electron/install.js`.
