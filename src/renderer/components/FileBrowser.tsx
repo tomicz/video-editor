@@ -1,6 +1,8 @@
 import { basename } from '@/lib/path'
 import { dimensions, fileSize, timecode } from '@/lib/format'
 import { useBrowserStore } from '@/state/browserStore'
+import { useThumbStore } from '@/state/thumbStore'
+import { useProjectStore } from '@/state/projectStore'
 import type { DirEntry } from '@shared/types'
 
 export function FileBrowser() {
@@ -89,13 +91,15 @@ function FileRow({
   onSelect: () => void
 }) {
   const info = useBrowserStore((s) => s.media[entry.path])
-  const thumb = useBrowserStore((s) => s.thumbs[entry.path])
+  const thumb = useThumbStore((s) => s.thumbs[entry.path])
+  const append = useProjectStore((s) => s.append)
 
   return (
     <li
       className={`file-row video${selected ? ' selected' : ''}`}
       onClick={onSelect}
-      title={entry.path}
+      onDoubleClick={() => info && append(info)}
+      title={`${entry.path}\n\nDouble-click to add to the timeline`}
     >
       <div className="thumb">
         {thumb ? <img src={thumb} alt="" draggable={false} /> : <div className="thumb-empty" />}

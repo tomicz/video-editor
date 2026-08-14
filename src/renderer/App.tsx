@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { FileBrowser } from './components/FileBrowser'
+import { Timeline } from './components/Timeline/Timeline'
 import { useBrowserStore } from './state/browserStore'
 
 export function App() {
@@ -28,10 +29,7 @@ export function App() {
         </section>
       </div>
 
-      <section className="pane timeline-pane">
-        <div className="pane-header">Timeline</div>
-        <div className="placeholder">Timeline is empty</div>
-      </section>
+      <Timeline />
     </div>
   )
 }

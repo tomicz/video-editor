@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type { DirListing, MediaInfo } from '@shared/types'
+import { useThumbStore } from './thumbStore'
 
 type BrowserState = {
   listing: DirListing | null
@@ -10,8 +11,6 @@ type BrowserState = {
 
   /** Probed metadata, keyed by absolute path. Populated lazily per entry. */
   media: Record<string, MediaInfo>
-  /** Poster frame URLs, keyed by absolute path. `null` means "tried, failed". */
-  thumbs: Record<string, string | null>
 
   openFolder: () => Promise<void>
   navigate: (dirPath: string) => Promise<void>
@@ -24,7 +23,6 @@ export const useBrowserStore = create<BrowserState>((set, get) => ({
   error: null,
   selectedPath: null,
   media: {},
-  thumbs: {},
 
   openFolder: async () => {
     const dir = await window.api.pickFolder()
@@ -70,9 +68,6 @@ async function loadMetadata(listing: DirListing, set: Set, get: Get) {
       }
     }
 
-    if (get().thumbs[entry.path] === undefined) {
-      const url = await window.api.thumbnail(entry.path)
-      set({ thumbs: { ...get().thumbs, [entry.path]: url } })
-    }
+    await useThumbStore.getState().ensure(entry.path)
   }
 }

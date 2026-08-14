@@ -4,6 +4,7 @@ import { App } from './App'
 import './styles/theme.css'
 import './styles/app.css'
 import './styles/browser.css'
+import './styles/timeline.css'
 
 const container = document.getElementById('root')
 if (!container) throw new Error('#root missing from index.html')

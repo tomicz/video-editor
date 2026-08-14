@@ -1,0 +1,197 @@
+/* ── Timeline ────────────────────────────────────────────────────────────── */
+
+.tl-time {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.tl-total {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.timeline-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+}
+
+.timeline-content {
+  position: relative;
+  height: 100%;
+  min-height: calc(var(--ruler-h) + var(--track-h) + 16px);
+}
+
+/* Ruler */
+
+.ruler {
+  position: relative;
+  height: var(--ruler-h);
+  border-bottom: 1px solid var(--border);
+  background: var(--elevated);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.tick-label {
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.ruler-end {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+/* Track */
+
+.track {
+  position: relative;
+  height: var(--track-h);
+  margin-top: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 7px,
+    rgb(255 255 255 / 0.015) 7px,
+    rgb(255 255 255 / 0.015) 8px
+  );
+  border-top: 1px solid transparent;
+}
+
+.clip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--clip);
+  border: 1px solid var(--clip-hi);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+
+.clip:hover {
+  background: var(--clip-hi);
+}
+
+.clip.selected {
+  border-color: var(--clip-selected);
+  box-shadow:
+    0 0 0 1px var(--clip-selected),
+    0 1px 4px rgb(0 0 0 / 0.5);
+}
+
+.clip.dragging {
+  opacity: 0.55;
+}
+
+/* Poster frame tiled faintly behind the label. */
+.clip-thumb {
+  position: absolute;
+  inset: 0;
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  opacity: 0.42;
+}
+
+.clip-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 8px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.clip-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clip-dur {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgb(255 255 255 / 0.82);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+
+.trim-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: ew-resize;
+}
+
+.trim-handle.left {
+  left: 0;
+}
+
+.trim-handle.right {
+  right: 0;
+}
+
+.trim-handle:hover {
+  background: var(--accent);
+}
+
+.drop-marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* Playhead */
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.playhead-grip {
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 11px;
+  height: 9px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
