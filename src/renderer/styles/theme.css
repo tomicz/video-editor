@@ -1,0 +1,107 @@
+:root {
+  /* Surfaces, darkest to lightest. */
+  --bg: #0f1013;
+  --panel: #17181d;
+  --elevated: #1e2027;
+  --raised: #272a33;
+  --border: #2c2f39;
+  --border-strong: #3a3e4a;
+
+  /* Text. */
+  --text: #e7e8ec;
+  --text-dim: #a0a4b0;
+  --text-faint: #6f7480;
+
+  /* Accents. Amber is reserved for the playhead so the eye always finds it. */
+  --accent: #f0a830;
+  --accent-dim: #8a6320;
+  --clip: #3b6ea8;
+  --clip-hi: #4b86c6;
+  --clip-selected: #d98b2b;
+  --danger: #d9564e;
+  --ok: #4caf7d;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+
+  --ruler-h: 26px;
+  --track-h: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  /* A desktop app should not feel like a web page. */
+  user-select: none;
+  cursor: default;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 5px 11px;
+  cursor: default;
+}
+
+button:hover:not(:disabled) {
+  background: var(--border-strong);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #241a06;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #ffbc48;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--raised);
+  border-radius: 5px;
+  border: 2px solid var(--panel);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
