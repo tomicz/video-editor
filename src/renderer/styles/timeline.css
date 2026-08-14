@@ -16,6 +16,13 @@
   letter-spacing: 0;
 }
 
+.pane-header .sep {
+  width: 1px;
+  height: 14px;
+  margin: 0 4px;
+  background: var(--border-strong);
+}
+
 .timeline-scroll {
   flex: 1;
   overflow-x: auto;

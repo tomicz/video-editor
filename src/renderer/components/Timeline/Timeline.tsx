@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { timecode } from '@/lib/format'
-import { indexAtTime, layout, startOf, trimClip } from '@/lib/sequence'
+import { indexAtTime, layout, splitAt, startOf, trimClip } from '@/lib/sequence'
 import { useProjectStore } from '@/state/projectStore'
 import { usePlaybackStore } from '@/state/playbackStore'
 import { ClipBlock } from './ClipBlock'
@@ -13,7 +13,18 @@ const TAIL_PX = 240
 type Drag =
   | { kind: 'scrub' }
   | { kind: 'move'; clipId: string; from: number; target: number }
-  | { kind: 'trim'; clipId: string; edge: 'in' | 'out'; value: number }
+  | {
+      kind: 'trim'
+      clipId: string
+      edge: 'in' | 'out'
+      value: number
+      /**
+       * Distance between the pointer and the edge it grabbed. Without it the
+       * edge snaps to the cursor on the first move, jumping by however far
+       * inside the handle the user happened to click.
+       */
+      anchor: number
+    }
 
 export function Timeline() {
   const clips = useProjectStore((s) => s.clips)
@@ -22,6 +33,12 @@ export function Timeline() {
   const select = useProjectStore((s) => s.select)
   const move = useProjectStore((s) => s.move)
   const trim = useProjectStore((s) => s.trim)
+  const split = useProjectStore((s) => s.split)
+  const remove = useProjectStore((s) => s.remove)
+  const undo = useProjectStore((s) => s.undo)
+  const redo = useProjectStore((s) => s.redo)
+  const canUndo = useProjectStore((s) => s.past.length > 0)
+  const canRedo = useProjectStore((s) => s.future.length > 0)
 
   const playhead = usePlaybackStore((s) => s.playhead)
   const seek = usePlaybackStore((s) => s.seek)
@@ -66,6 +83,10 @@ export function Timeline() {
   const duration = placed.at(-1)?.end ?? 0
   const contentWidth = duration * pxPerSecond + TAIL_PX
 
+  // Enabled exactly when the operation would change something: splitAt returns
+  // the same array when the playhead is past the end or too near a cut.
+  const canSplit = splitAt(clips, playhead) !== clips
+
   const timeAtClientX = useCallback(
     (clientX: number) => {
       const el = scrollRef.current
@@ -100,13 +121,14 @@ export function Timeline() {
 
       const clip = clips.find((c) => c.id === current.clipId)
       if (!clip) return
-      // Trim edges move in source time; what the pointer expresses is the
-      // delta from the clip's current timeline edge.
+      // Where the grabbed edge should now sit on the timeline, then convert
+      // that back into a source-time in/out point.
+      const wanted = time - current.anchor
       const clipStart = startOf(clips, clips.indexOf(clip))
       const value =
         current.edge === 'in'
-          ? clip.in + (time - clipStart)
-          : clip.out + (time - (clipStart + (clip.out - clip.in)))
+          ? clip.in + (wanted - clipStart)
+          : clip.out + (wanted - (clipStart + (clip.out - clip.in)))
       setDrag({ ...current, value })
     }
 
@@ -161,6 +183,46 @@ export function Timeline() {
         <span>Timeline</span>
         <span className="tl-time">{timecode(playhead)}</span>
         <span className="tl-total">/ {timecode(duration)}</span>
+
+        <span className="sep" />
+
+        <button
+          className="mini"
+          onClick={() => split(playhead)}
+          disabled={!canSplit}
+          title="Split at playhead (S)"
+          data-testid="split"
+        >
+          Split
+        </button>
+        <button
+          className="mini"
+          onClick={() => selectedId && remove(selectedId)}
+          disabled={!selectedId}
+          title="Delete selected clip (⌫)"
+          data-testid="delete"
+        >
+          Delete
+        </button>
+        <button
+          className="mini"
+          onClick={undo}
+          disabled={!canUndo}
+          title="Undo (⌘Z)"
+          data-testid="undo"
+        >
+          Undo
+        </button>
+        <button
+          className="mini"
+          onClick={redo}
+          disabled={!canRedo}
+          title="Redo (⇧⌘Z)"
+          data-testid="redo"
+        >
+          Redo
+        </button>
+
         <span className="spacer" />
         <button className="mini" onClick={() => zoomBy(1 / 1.4)} title="Zoom out">
           −
@@ -210,11 +272,14 @@ export function Timeline() {
                         target: p.index,
                       })
                     } else {
+                      const grabbedIn = mode === 'trim-in'
+                      const edgeAt = grabbedIn ? p.start : p.end
                       setDrag({
                         kind: 'trim',
                         clipId: p.clip.id,
-                        edge: mode === 'trim-in' ? 'in' : 'out',
-                        value: mode === 'trim-in' ? p.clip.in : p.clip.out,
+                        edge: grabbedIn ? 'in' : 'out',
+                        value: grabbedIn ? p.clip.in : p.clip.out,
+                        anchor: timeAtClientX(e.clientX) - edgeAt,
                       })
                     }
                   }}

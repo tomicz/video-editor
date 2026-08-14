@@ -2,10 +2,12 @@ import { useEffect } from 'react'
 import { FileBrowser } from './components/FileBrowser'
 import { Player } from './components/Player'
 import { Timeline } from './components/Timeline/Timeline'
+import { useShortcuts } from './hooks/useShortcuts'
 import { useBrowserStore } from './state/browserStore'
 
 export function App() {
   const navigate = useBrowserStore((s) => s.navigate)
+  useShortcuts()
 
   useEffect(() => {
     void window.api.initialDirectory().then((dir) => {

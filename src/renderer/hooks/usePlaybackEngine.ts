@@ -24,6 +24,7 @@ type Slot = 0 | 1
 export function usePlaybackEngine() {
   const clips = useProjectStore((s) => s.clips)
   const playing = usePlaybackStore((s) => s.playing)
+  const rate = usePlaybackStore((s) => s.rate)
   const playhead = usePlaybackStore((s) => s.playhead)
   const seek = usePlaybackStore((s) => s.seek)
   const setPlaying = usePlaybackStore((s) => s.setPlaying)
@@ -207,6 +208,14 @@ export function usePlaybackEngine() {
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [playing, pauseAll, seek, setPlaying, showTime])
+
+  // Both elements carry the rate, so it survives a swap at a cut.
+  useEffect(() => {
+    for (const ref of refs) {
+      if (ref.current) ref.current.playbackRate = rate
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rate, activeSlot, clips])
 
   // Nothing left to play: reset so a stale frame does not linger on screen.
   useEffect(() => {
