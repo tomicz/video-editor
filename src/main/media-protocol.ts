@@ -2,8 +2,9 @@ import { realpath } from 'node:fs/promises'
 import { relative, isAbsolute, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { net, protocol } from 'electron'
+import { MEDIA_SCHEME } from '@shared/media-url'
 
-export const MEDIA_SCHEME = 'media'
+export { mediaUrl } from '@shared/media-url'
 
 /**
  * Directories the renderer is allowed to read through `media://`.
@@ -33,11 +34,6 @@ export function registerMediaScheme(): void {
       },
     },
   ])
-}
-
-/** Build the URL the renderer uses to reference a local file. */
-export function mediaUrl(absPath: string): string {
-  return `${MEDIA_SCHEME}://local/?p=${encodeURIComponent(absPath)}`
 }
 
 function isInsideGrantedRoot(resolved: string): boolean {

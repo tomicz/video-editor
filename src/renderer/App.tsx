@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { FileBrowser } from './components/FileBrowser'
+import { Player } from './components/Player'
 import { Timeline } from './components/Timeline/Timeline'
 import { useBrowserStore } from './state/browserStore'
 
@@ -23,10 +24,7 @@ export function App() {
       <div className="upper">
         <FileBrowser />
 
-        <section className="pane stage">
-          <div className="pane-header">Preview</div>
-          <div className="placeholder">Nothing loaded</div>
-        </section>
+        <Player />
       </div>
 
       <Timeline />

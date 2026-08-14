@@ -1,0 +1,71 @@
+/* ── Preview ─────────────────────────────────────────────────────────────── */
+
+.stage-source {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.viewport {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/*
+ * Both <video> elements are stacked and sized identically; only the active one
+ * is opaque. Swapping opacity is what makes a cut invisible — the standby
+ * element has already decoded its first frame underneath.
+ */
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen.active {
+  opacity: 1;
+}
+
+.viewport-empty {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+.transport button.play {
+  width: 40px;
+  padding: 4px 0;
+  text-align: center;
+}
+
+.transport-time {
+  margin-left: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.transport-total {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}

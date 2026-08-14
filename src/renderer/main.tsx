@@ -5,6 +5,7 @@ import './styles/theme.css'
 import './styles/app.css'
 import './styles/browser.css'
 import './styles/timeline.css'
+import './styles/player.css'
 
 const container = document.getElementById('root')
 if (!container) throw new Error('#root missing from index.html')
